@@ -1,0 +1,25 @@
+:root { --ink:#17233d; --muted:#66738a; --blue:#3759d7; --line:#e7ebf3; }
+body { background:#f4f6fb; color:var(--ink); font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif; }
+.navbar { background:#17233d; }
+.navbar-brand { letter-spacing:.2px; }
+.hero { padding:34px 0 24px; max-width:850px; }
+.eyebrow { color:var(--blue); font-size:.73rem; font-weight:800; letter-spacing:1.4px; }
+.hero h1 { font-size:clamp(2.1rem,5vw,3.4rem); font-weight:800; letter-spacing:-1.8px; margin:12px 0; }
+.hero p { color:var(--muted); max-width:760px; }
+.panel { background:#fff; border:1px solid var(--line); border-radius:18px; padding:25px; box-shadow:0 8px 28px rgba(24,40,80,.045); height:100%; }
+.form-label { font-weight:650; font-size:.9rem; }
+.form-control,.form-select { border-color:#dce2ed; padding:11px 12px; }
+.form-control:focus,.form-select:focus { border-color:var(--blue); box-shadow:0 0 0 .2rem rgba(55,89,215,.12); }
+.btn-primary { background:var(--blue); border-color:var(--blue); padding:12px; font-weight:700; }
+.empty-icon { width:54px; height:54px; display:grid; place-items:center; border-radius:16px; background:#eef1ff; color:var(--blue); font-size:2rem; margin-bottom:18px; }
+.results-panel { min-height:510px; }
+.feature-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:30px; }
+.feature-grid div { background:#f7f8fc; padding:14px; border-radius:12px; display:flex; flex-direction:column; gap:5px; }
+.feature-grid strong { color:var(--blue); font-size:.8rem; }
+.feature-grid span { font-size:.88rem; color:#4d5a70; }
+.mode-tag { background:#eef1ff; color:#334db3; border-radius:30px; padding:6px 11px; font-size:.75rem; font-weight:700; }
+.answer-content { line-height:1.75; white-space:pre-wrap; overflow-wrap:anywhere; }
+.citation-item { border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin:10px 0; }
+.citation-item a { color:var(--blue); font-weight:650; text-decoration:none; overflow-wrap:anywhere; }
+.citation-item a:hover { text-decoration:underline; }
+@media(max-width:575px) { .panel { padding:19px; } .feature-grid { grid-template-columns:1fr; } }

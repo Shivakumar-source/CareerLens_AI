@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CareerLens AI | Smart Career Navigator</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="/">✦ CareerLens AI</a>
+    <span class="navbar-text">Live, cited career intelligence</span>
+  </div>
+</nav>
+
+<main class="container py-5">
+  <section class="hero mb-4">
+    <span class="eyebrow">YOUR CAREER, WITH REAL-TIME WEB INTELLIGENCE</span>
+    <h1>Find your next career move.</h1>
+    <p class="lead mb-0">Explore current job-market information, identify skill gaps and build a practical learning roadmap—with sources you can check.</p>
+  </section>
+
+  <div class="row g-4">
+    <div class="col-lg-4">
+      <section class="panel">
+        <h2 class="h4 mb-3">Your career profile</h2>
+        <form id="careerForm">
+          <label class="form-label" for="role">Target job role *</label>
+          <input class="form-control mb-3" id="role" placeholder="e.g. Data Analyst" required>
+          <label class="form-label" for="skills">Your current skills *</label>
+          <textarea class="form-control mb-3" id="skills" rows="4" placeholder="e.g. Python, Excel, SQL, HTML, CSS" required></textarea>
+          <label class="form-label" for="location">Preferred location</label>
+          <input class="form-control mb-3" id="location" placeholder="e.g. Bengaluru, India">
+          <label class="form-label" for="experience">Experience level</label>
+          <select class="form-select mb-4" id="experience">
+            <option>Fresher / Student</option>
+            <option>Less than 1 year</option>
+            <option>1–3 years</option>
+            <option>3+ years</option>
+          </select>
+          <button class="btn btn-primary w-100" id="submitBtn" type="submit">Analyse my career →</button>
+        </form>
+        <p class="small text-secondary mt-3 mb-0">Tip: list skills separated by commas for a clearer comparison.</p>
+      </section>
+    </div>
+
+    <div class="col-lg-8">
+      <section class="panel results-panel" aria-live="polite">
+        <div id="welcome">
+          <div class="empty-icon">✧</div>
+          <h2 class="h4">Your career insights will appear here</h2>
+          <p class="text-secondary">Enter your target role and skills, then select Analyse my career.</p>
+          <div class="feature-grid">
+            <div><strong>01</strong><span>Live job-market research</span></div>
+            <div><strong>02</strong><span>Skill-gap analysis</span></div>
+            <div><strong>03</strong><span>30-day learning roadmap</span></div>
+            <div><strong>04</strong><span>Clickable source citations</span></div>
+          </div>
+        </div>
+        <div id="loading" class="d-none text-center py-5">
+          <div class="spinner-border text-primary mb-3" role="status"></div>
+          <h3 class="h5">Researching the current job market…</h3>
+          <p class="text-secondary">Searching sources and preparing your career analysis.</p>
+        </div>
+        <div id="error" class="alert alert-danger d-none"></div>
+        <div id="result" class="d-none">
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+            <h2 class="h4 mb-0">Your career analysis</h2>
+            <span id="modeTag" class="mode-tag"></span>
+          </div>
+          <div id="answer" class="answer-content"></div>
+          <hr>
+          <h3 class="h5">Sources and citations</h3>
+          <div id="citations" class="citations"></div>
+          <p class="small text-secondary mt-3">Always open the original source and confirm eligibility, location, application dates and job availability before applying.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+  <footer class="text-center text-secondary small py-4">CareerLens AI · Built with Flask and You.com live web intelligence</footer>
+</main>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
